@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bkuga33rsygon"]
+
+[ext_resource type="Texture2D" uid="uid://cmti5kaxsa8jn" path="res://assets/FireballAssets.png" id="1_51gij"]
+[ext_resource type="Script" uid="uid://bp30xg23mwika" path="res://scenes/fire_ball.gd" id="1_qddq2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qddq2"]
+atlas = ExtResource("1_51gij")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_une7w"]
+atlas = ExtResource("1_51gij")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggq3o"]
+atlas = ExtResource("1_51gij")
+region = Rect2(0, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kry06"]
+atlas = ExtResource("1_51gij")
+region = Rect2(1024, 1024, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yw6if"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qddq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_une7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggq3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kry06")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yw6if"]
+radius = 9.0
+height = 28.0
+
+[node name="FireBall" type="Area2D" unique_id=1934936209]
+script = ExtResource("1_qddq2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1549018521]
+scale = Vector2(0.032958996, 0.032958996)
+sprite_frames = SubResource("SpriteFrames_yw6if")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.75063354
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1228135710]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_yw6if")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

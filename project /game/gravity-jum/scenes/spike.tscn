@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c2tybio6xjbwe"]
+
+[ext_resource type="Script" uid="uid://ddg1h5e8yt8ph" path="res://scenes/spike.gd" id="1_ljd5v"]
+[ext_resource type="Texture2D" uid="uid://cggr8bwxmvkxr" path="res://assets/file_00000000035881f4ac22c3c663fe095a.png" id="2_7a7y0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yw6if"]
+size = Vector2(14, 12.5625)
+
+[node name="Area2D" type="Area2D" unique_id=143157422]
+script = ExtResource("1_ljd5v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=404500595]
+position = Vector2(62.625, 29.187502)
+scale = Vector2(0.033117253, 0.03649944)
+texture = ExtResource("2_7a7y0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1722495245]
+position = Vector2(63, 32)
+shape = SubResource("RectangleShape2D_yw6if")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1526618749]
+position = Vector2(72, 35)
+shape = SubResource("RectangleShape2D_yw6if")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1649743477]
+position = Vector2(54, 35)
+shape = SubResource("RectangleShape2D_yw6if")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1861012046]
+visible = false
+offset_left = 35.0
+offset_top = 16.0
+offset_right = 65.0
+offset_bottom = 46.0
+color = Color(0.50724036, 0, 0.096701734, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

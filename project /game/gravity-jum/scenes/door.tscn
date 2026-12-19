@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://t04foohjrmkg"]
+
+[ext_resource type="Script" uid="uid://dw8xkden1q7er" path="res://scenes/door.gd" id="1_hpvv5"]
+[ext_resource type="Texture2D" uid="uid://bxxtk6hkqv558" path="res://assets/file_000000003ea08243bf38e1f348a5b509.png" id="2_uvdjg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yw6if"]
+size = Vector2(52, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(0, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_la1wf"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(384, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18pbm"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(768, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5w8r"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(1152, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t58dd"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(0, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju5n0"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(384, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgbum"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(768, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg2b6"]
+atlas = ExtResource("2_uvdjg")
+region = Rect2(1152, 512, 384, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kgpfr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83dcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_la1wf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18pbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5w8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t58dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju5n0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgbum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg2b6")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[node name="Door" type="Area2D" unique_id=1665046379]
+script = ExtResource("1_hpvv5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1617954169]
+visible = false
+modulate = Color(0.8156863, 0, 0, 1)
+self_modulate = Color(0.9411765, 0.7372549, 0.07058824, 1)
+offset_left = -20.0
+offset_top = -39.0
+offset_right = 20.0
+offset_bottom = 41.0
+color = Color(0.375743, 0.18248159, 0.105082504, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602031535]
+position = Vector2(-4, 2.1666718)
+shape = SubResource("RectangleShape2D_yw6if")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=198932696]
+position = Vector2(-4.5, -3.3333282)
+scale = Vector2(0.23697919, 0.2369792)
+sprite_frames = SubResource("SpriteFrames_kgpfr")
+animation = &"open"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

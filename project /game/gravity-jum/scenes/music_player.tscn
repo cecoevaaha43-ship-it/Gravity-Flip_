@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://73l7pkfbuko5"]
+
+[ext_resource type="AudioStream" uid="uid://bplg15e14vqeb" path="res://assets/Dungeon.ogg" id="1_jxdhu"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" unique_id=827803945]
+process_mode = 3
+stream = ExtResource("1_jxdhu")
+volume_db = -10.0
+autoplay = true

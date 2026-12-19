@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ck4mkw2n2rwg6"]
+
+[ext_resource type="Script" uid="uid://b8c43ugu8lben" path="res://scenes/level_1.gd" id="1_y0kc7"]
+[ext_resource type="PackedScene" uid="uid://cn7aq7ben6xyd" path="res://scenes/platform.tscn" id="2_ne2mo"]
+[ext_resource type="PackedScene" uid="uid://c8mtegbkujtdo" path="res://scenes/player.tscn" id="3_6cvei"]
+[ext_resource type="PackedScene" uid="uid://b6vkd6h3ovsc7" path="res://scenes/walltop.tscn" id="4_que50"]
+[ext_resource type="PackedScene" uid="uid://c2tybio6xjbwe" path="res://scenes/spike.tscn" id="5_hey2k"]
+[ext_resource type="PackedScene" uid="uid://3vyiu0gkl56n" path="res://scenes/key.tscn" id="6_172wr"]
+[ext_resource type="PackedScene" uid="uid://t04foohjrmkg" path="res://scenes/door.tscn" id="7_g2hoc"]
+
+[node name="Level1" type="Node2D" unique_id=120365103]
+script = ExtResource("1_y0kc7")
+
+[node name="StaticBody2D" parent="." unique_id=155694438 instance=ExtResource("2_ne2mo")]
+position = Vector2(490, 374)
+
+[node name="Player" parent="." unique_id=1677454739 instance=ExtResource("3_6cvei")]
+position = Vector2(584, 325)
+
+[node name="StaticBody2D2" parent="." unique_id=407335566 instance=ExtResource("2_ne2mo")]
+position = Vector2(248, 425)
+
+[node name="StaticBody2D3" parent="." unique_id=552828716 instance=ExtResource("2_ne2mo")]
+position = Vector2(752, 373)
+
+[node name="StaticBody2D4" parent="." unique_id=1095381029 instance=ExtResource("2_ne2mo")]
+position = Vector2(-35, 472)
+
+[node name="StaticBody2D5" parent="." unique_id=633395128 instance=ExtResource("2_ne2mo")]
+position = Vector2(1063, 388)
+
+[node name="StaticBody2D6" parent="." unique_id=334797638 instance=ExtResource("4_que50")]
+position = Vector2(4, 5)
+
+[node name="Area2D" parent="." unique_id=143157422 instance=ExtResource("5_hey2k")]
+position = Vector2(303, 385)
+
+[node name="Area2D2" parent="." unique_id=1593678099 instance=ExtResource("5_hey2k")]
+position = Vector2(856, 331)
+
+[node name="Area2D3" parent="." unique_id=1491208079 instance=ExtResource("5_hey2k")]
+position = Vector2(305, 26)
+
+[node name="Area2D4" parent="." unique_id=479309299 instance=ExtResource("6_172wr")]
+position = Vector2(74, 433)
+
+[node name="Area2D5" parent="." unique_id=2015143386 instance=ExtResource("6_172wr")]
+position = Vector2(1097, 353)
+
+[node name="StaticBody2D7" parent="." unique_id=1523681943 instance=ExtResource("2_ne2mo")]
+position = Vector2(1271, 464)
+
+[node name="StaticBody2D8" parent="." unique_id=2094448920 instance=ExtResource("2_ne2mo")]
+position = Vector2(1466, 407)
+
+[node name="StaticBody2D9" parent="." unique_id=10966522 instance=ExtResource("2_ne2mo")]
+position = Vector2(1640, 332)
+
+[node name="Area2D6" parent="." unique_id=197310832 instance=ExtResource("5_hey2k")]
+position = Vector2(1660, 295)
+
+[node name="Door" parent="." unique_id=1665046379 instance=ExtResource("7_g2hoc")]
+position = Vector2(1689, 226)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1452097396]
+
+[node name="Label" type="Label" parent="UI" unique_id=235618277]
+offset_right = 78.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
